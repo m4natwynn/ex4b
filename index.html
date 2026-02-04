@@ -4,23 +4,32 @@
   <title>Top Tourist Attractions in Thailand</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css">
+
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js"></script>
+
   <style>
-	.carousel {
-	  width:600px;
-	  height:320px;
-	}
-	
-	body{
-		margin: 20px;
-	}
+    .carousel {
+      width: 600px;
+      height: 320px;
+    }
+
+    body {
+      margin: 20px;
+    }
   </style>
 </head>
+
 <body>
-<!-- Page Content -->
+
 <h2>Top Tourist Attractions in Thailand</h2>
+
 <div id="imageSlider" class="carousel slide" data-bs-ride="carousel">
+
+  <!-- Indicators -->
   <div class="carousel-indicators">
     <button type="button" data-bs-target="#imageSlider" data-bs-slide-to="0" class="active"></button>
     <button type="button" data-bs-target="#imageSlider" data-bs-slide-to="1"></button>
@@ -29,39 +38,78 @@
     <button type="button" data-bs-target="#imageSlider" data-bs-slide-to="4"></button>
     <button type="button" data-bs-target="#imageSlider" data-bs-slide-to="5"></button>
   </div>
+
+  <!-- Slides -->
   <div class="carousel-inner">
     <div class="carousel-item active">
-      <img src="images/PhiPhiIslands.jpg" class="d-block w-100">
+      <img id="img1" src="images/PhiPhiIslands.jpg" class="d-block w-100">
     </div>
 
     <div class="carousel-item">
-      <img src="images/Sukhothai.jpg" class="d-block w-100">
+      <img id="img2" src="images/Sukhothai.jpg" class="d-block w-100">
     </div>
 
     <div class="carousel-item">
-      <img src="images/PhangNga.jpg" class="d-block w-100">
+      <img id="img3" src="images/PhangNga.jpg" class="d-block w-100">
     </div>
 
     <div class="carousel-item">
-      <img src="images/Ayutthaya.jpg" class="d-block w-100">
+      <img id="img4" src="images/Ayutthaya.jpg" class="d-block w-100">
     </div>
 
+    <!-- Hua Hin (id = 5) -->
     <div class="carousel-item">
-      <img src="images/FloatingMarket.jpg" class="d-block w-100">
+      <img id="img5" src="images/HuaHin.jpg" class="d-block w-100">
     </div>
 
+    <!-- Floating Market (id = 6) -->
     <div class="carousel-item">
-      <img src="images/HuaHin.jpg" class="d-block w-100">
+      <img id="img6" src="images/FloatingMarket.jpg" class="d-block w-100">
     </div>
   </div>
+
+  <!-- Controls -->
   <button class="carousel-control-prev" type="button" data-bs-target="#imageSlider" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
+    <span class="carousel-control-prev-icon"></span>
   </button>
+
   <button class="carousel-control-next" type="button" data-bs-target="#imageSlider" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
+    <span class="carousel-control-next-icon"></span>
   </button>
 </div>
+
+<!-- ===== JS DATA FROM TEACHER ===== -->
+<script>
+var content = 
+[
+  {"id":1,"name":"Phi Phi Islands","desc":"Koh Phi Phi or Phi Phi Islands are located in the middle of the Andaman sea, 42 km away from Amphoe Mueang. It is a part of Nopharat Thara Beach – Phi Phi Islands national park which contains 2 big islands – Koh Phi Phi Don and Koh Phi Phi Le, and 4 smaller islands nearby – Koh Yung, Koh Mai Phai, Koh Pida Nok and Koh Pida Nai."},
+  {"id":2,"name":"Sukhothai Historical Park","desc":"Sukhothai Historical Park location's is at the opposite of Ramkhamhaeng National museum. There a lot of interesting place inside this area. Wat Maha That is a center of the historical park."},
+  {"id":3,"name":"Ko Ta Pu","desc":"Ko Khao Phing Kan is an island in Thailand, in Phang Nga Bay northeast of Phuket. About 40 metres from the shores lies Ko Ta Pu."},
+  {"id":4,"name":"Ayutthaya","desc":"Thailand’s former capital Ayutthaya is renowned for its temple ruins and historical sites."},
+  {"id":5,"name":"Hua Hin","desc":"Hua Hin is one of the top tourist destinations of Thailand and isn’t far from Bangkok."},
+  {"id":6,"name":"Damnoen Saduak Floating Market","desc":"Damnoen Saduak Floating Market is one of the most popular floating markets in Thailand."}
+];
+</script>
+
+<!-- ===== CONNECT TOOLTIP WITH IMAGE ===== -->
+<script>
+content.forEach(function(item) {
+  var img = document.getElementById("img" + item.id);
+  if (img) {
+    img.setAttribute("data-bs-toggle", "tooltip");
+    img.setAttribute("data-bs-placement", "top");
+    img.setAttribute("title", item.name + " : " + item.desc);
+  }
+});
+
+// initialize bootstrap tooltip
+var tooltipTriggerList = [].slice.call(
+  document.querySelectorAll('[data-bs-toggle="tooltip"]')
+);
+tooltipTriggerList.map(function (tooltipTriggerEl) {
+  return new bootstrap.Tooltip(tooltipTriggerEl);
+});
+</script>
+
 </body>
 </html>
